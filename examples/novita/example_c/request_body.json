@@ -1,0 +1,220 @@
+{
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "temperature": 0,
+  "max_tokens": 1024,
+  "provider": {
+    "order": [
+      "novita/bf16"
+    ],
+    "allow_fallbacks": false,
+    "quantizations": [
+      "bf16"
+    ]
+  },
+  "usage": {
+    "include": true
+  },
+  "tool_choice": "auto",
+  "messages": [
+    {
+      "role": "user",
+      "content": "How many liters is 250 gallons?"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "track_package",
+        "description": "Track a shipped package.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "carrier": {
+              "enum": [
+                "ups",
+                "fedex",
+                "usps",
+                "dhl"
+              ],
+              "type": "string"
+            },
+            "tracking_number": {
+              "pattern": "^[A-Z0-9]{10,22}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "carrier",
+            "tracking_number"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "translate_text",
+        "description": "Translate text into another language.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "target_language": {
+              "description": "ISO 639-1 code",
+              "enum": [
+                "es",
+                "fr",
+                "de",
+                "it",
+                "ja",
+                "ko",
+                "zh",
+                "pt"
+              ],
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "target_language"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "lookup_order",
+        "description": "Look up the status of a customer order.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "order_id": {
+              "description": "Order id like ORD-123456",
+              "pattern": "^ORD-\\d{6}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "order_id"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "send_email",
+        "description": "Send an email.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "body": {
+              "type": "string"
+            },
+            "cc": {
+              "pattern": "^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$",
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "to": {
+              "pattern": "^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "to",
+            "subject",
+            "body"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "convert_units",
+        "description": "Convert a measurement from one unit to another.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "from_unit": {
+              "enum": [
+                "km",
+                "mi",
+                "kg",
+                "lb",
+                "l",
+                "gal",
+                "m",
+                "ft"
+              ],
+              "type": "string"
+            },
+            "to_unit": {
+              "enum": [
+                "km",
+                "mi",
+                "kg",
+                "lb",
+                "l",
+                "gal",
+                "m",
+                "ft"
+              ],
+              "type": "string"
+            },
+            "value": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "value",
+            "from_unit",
+            "to_unit"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_stock_price",
+        "description": "Get the latest price of a stock.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "exchange": {
+              "enum": [
+                "NYSE",
+                "NASDAQ",
+                "LSE",
+                "TSE"
+              ],
+              "type": "string"
+            },
+            "ticker": {
+              "pattern": "^[A-Z]{1,5}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ticker",
+            "exchange"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  ]
+}

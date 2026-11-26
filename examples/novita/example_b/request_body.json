@@ -1,0 +1,263 @@
+{
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "temperature": 0,
+  "max_tokens": 1024,
+  "provider": {
+    "order": [
+      "novita/bf16"
+    ],
+    "allow_fallbacks": false,
+    "quantizations": [
+      "bf16"
+    ]
+  },
+  "usage": {
+    "include": true
+  },
+  "tool_choice": "auto",
+  "messages": [
+    {
+      "role": "user",
+      "content": "How many kilograms is 5 pounds?"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "lookup_order",
+        "description": "Look up the status of a customer order.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "order_id": {
+              "description": "Order id like ORD-123456",
+              "pattern": "^ORD-\\d{6}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "order_id"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "convert_currency",
+        "description": "Convert an amount of money from one currency to another.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "from_currency": {
+              "description": "ISO 4217 code",
+              "enum": [
+                "USD",
+                "EUR",
+                "GBP",
+                "JPY",
+                "CAD",
+                "AUD",
+                "CHF",
+                "INR"
+              ],
+              "type": "string"
+            },
+            "to_currency": {
+              "description": "ISO 4217 code",
+              "enum": [
+                "USD",
+                "EUR",
+                "GBP",
+                "JPY",
+                "CAD",
+                "AUD",
+                "CHF",
+                "INR"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "amount",
+            "from_currency",
+            "to_currency"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_stock_price",
+        "description": "Get the latest price of a stock.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "exchange": {
+              "enum": [
+                "NYSE",
+                "NASDAQ",
+                "LSE",
+                "TSE"
+              ],
+              "type": "string"
+            },
+            "ticker": {
+              "pattern": "^[A-Z]{1,5}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ticker",
+            "exchange"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "convert_units",
+        "description": "Convert a measurement from one unit to another.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "from_unit": {
+              "enum": [
+                "km",
+                "mi",
+                "kg",
+                "lb",
+                "l",
+                "gal",
+                "m",
+                "ft"
+              ],
+              "type": "string"
+            },
+            "to_unit": {
+              "enum": [
+                "km",
+                "mi",
+                "kg",
+                "lb",
+                "l",
+                "gal",
+                "m",
+                "ft"
+              ],
+              "type": "string"
+            },
+            "value": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "value",
+            "from_unit",
+            "to_unit"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "search_flights",
+        "description": "Search for flights between two airports.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "cabin": {
+              "enum": [
+                "economy",
+                "premium_economy",
+                "business",
+                "first"
+              ],
+              "type": "string"
+            },
+            "departure_date": {
+              "description": "Date as YYYY-MM-DD",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            "destination": {
+              "description": "IATA airport code",
+              "pattern": "^[A-Z]{3}$",
+              "type": "string"
+            },
+            "origin": {
+              "description": "IATA airport code",
+              "pattern": "^[A-Z]{3}$",
+              "type": "string"
+            },
+            "passengers": {
+              "maximum": 9,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "origin",
+            "destination",
+            "departure_date",
+            "passengers",
+            "cabin"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_weather",
+        "description": "Get the weather forecast for a city on a given date.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "city": {
+              "description": "City name",
+              "type": "string"
+            },
+            "date": {
+              "description": "Date as YYYY-MM-DD",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            "include_hourly": {
+              "description": "Include an hourly breakdown",
+              "type": "boolean"
+            },
+            "unit": {
+              "enum": [
+                "celsius",
+                "fahrenheit"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "city",
+            "unit",
+            "date"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  ]
+}

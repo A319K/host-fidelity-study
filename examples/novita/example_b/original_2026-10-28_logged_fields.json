@@ -1,0 +1,37 @@
+{
+  "_note": "These are the response fields our runner logged for this request on the original run. They are NOT the full HTTP response body, which was not stored. `raw_output` is choices[0].message.content and `tool_calls_raw` is choices[0].message.tool_calls, both verbatim; `notes` holds the error text for a failed request (truncated by the runner at 300-500 characters). `generation_id` is OpenRouter's id for the generation.",
+  "timestamp_utc": "2026-10-28T06:25:50Z",
+  "tier": "Tier 7",
+  "log_file": "results_log_fidelity_t7.jsonl",
+  "arm": "F2_NV",
+  "item_id": "T002",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider_requested": "novita/bf16",
+  "provider_served": "Novita",
+  "provider_mismatch": false,
+  "quantization_served": null,
+  "response_model": "meta-llama/llama-3.3-70b-instruct",
+  "generation_id": "gen-1793168749-isO5KggJn39bmAXNZGGy",
+  "http_attempts": 4,
+  "finish_reason": "tool_calls",
+  "native_finish_reason": "tool_calls",
+  "prompt_tokens": 1332,
+  "completion_tokens": 37,
+  "raw_output": null,
+  "tool_calls_raw": [
+    {
+      "type": "function",
+      "index": 0,
+      "id": "chatcmpl-tool-0689e522f3dc449488c8df46a75a38ab",
+      "function": {
+        "name": "convert_units",
+        "arguments": "{\"value\": \"5\", \"from_unit\": \"lb\", \"to_unit\": \"kg\"}"
+      }
+    }
+  ],
+  "pass": false,
+  "fail_reason": "args_schema_invalid",
+  "notes": "",
+  "cost_usd": 0.00019462,
+  "latency_s": 1.2445567920804024
+}

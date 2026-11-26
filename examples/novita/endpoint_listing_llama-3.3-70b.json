@@ -1,0 +1,72 @@
+{
+  "_note": "Excerpt (tag, provider, quantization, whether `tools` is in supported_parameters) of GET https://openrouter.ai/api/v1/models/{model}/endpoints (public, no auth)",
+  "2026-10-18": {
+    "coreweave/fp16": {
+      "provider_name": "CoreWeave",
+      "quantization": "fp16",
+      "tools_listed": true
+    },
+    "deepinfra/turbo": {
+      "provider_name": "DeepInfra",
+      "quantization": "fp8",
+      "tools_listed": true
+    },
+    "groq": {
+      "provider_name": "Groq",
+      "quantization": "unknown",
+      "tools_listed": true
+    },
+    "novita/bf16": {
+      "provider_name": "Novita",
+      "quantization": "bf16",
+      "tools_listed": true
+    }
+  },
+  "2026-11-05": {
+    "deepinfra/turbo": {
+      "provider_name": "DeepInfra",
+      "quantization": "fp8",
+      "tools_listed": true
+    },
+    "akashml/fp8": {
+      "provider_name": "AkashML",
+      "quantization": "fp8",
+      "tools_listed": true
+    },
+    "parasail/fp8": {
+      "provider_name": "Parasail",
+      "quantization": "fp8",
+      "tools_listed": false
+    },
+    "cloudflare/fp8": {
+      "provider_name": "Cloudflare",
+      "quantization": "fp8",
+      "tools_listed": false
+    },
+    "sambanova-turbo": {
+      "provider_name": "SambaNova",
+      "quantization": "unknown",
+      "tools_listed": false
+    },
+    "groq": {
+      "provider_name": "Groq",
+      "quantization": "unknown",
+      "tools_listed": true
+    },
+    "coreweave/fp16": {
+      "provider_name": "CoreWeave",
+      "quantization": "fp16",
+      "tools_listed": true
+    },
+    "google-vertex/us-central1": {
+      "provider_name": "Google",
+      "quantization": "unknown",
+      "tools_listed": true
+    },
+    "google-vertex": {
+      "provider_name": "Google",
+      "quantization": "unknown",
+      "tools_listed": false
+    }
+  }
+}

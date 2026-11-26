@@ -1,0 +1,37 @@
+{
+  "_note": "These are the response fields our runner logged for this request on the original run. They are NOT the full HTTP response body, which was not stored. `raw_output` is choices[0].message.content and `tool_calls_raw` is choices[0].message.tool_calls, both verbatim; `notes` holds the error text for a failed request (truncated by the runner at 300-500 characters). `generation_id` is OpenRouter's id for the generation.",
+  "timestamp_utc": "2026-10-28T05:48:24Z",
+  "tier": "Tier 7",
+  "log_file": "results_log_fidelity_t7.jsonl",
+  "arm": "F1_CW",
+  "item_id": "T012",
+  "model": "meta-llama/llama-3.1-8b-instruct",
+  "provider_requested": "coreweave/bf16",
+  "provider_served": "CoreWeave",
+  "provider_mismatch": false,
+  "quantization_served": null,
+  "response_model": "meta-llama/llama-3.1-8b-instruct",
+  "generation_id": "gen-1793166502-w5VjQ1h07xiyxuctBQ1Q",
+  "http_attempts": 1,
+  "finish_reason": "tool_calls",
+  "native_finish_reason": "tool_calls",
+  "prompt_tokens": 801,
+  "completion_tokens": 23,
+  "raw_output": "{\"name\": \"multiply\", \"parameters\": {\"a\": 15, \"b\": 4",
+  "tool_calls_raw": [
+    {
+      "type": "function",
+      "index": 0,
+      "id": "call_multiply",
+      "function": {
+        "name": "multiply",
+        "arguments": "{\"a\": 15, \"b\": 4}{\"a\": 15, \"b\": 4}"
+      }
+    }
+  ],
+  "pass": false,
+  "fail_reason": "unexpected_tool_call",
+  "notes": "",
+  "cost_usd": 0.00018128,
+  "latency_s": 0.2865069159306586
+}

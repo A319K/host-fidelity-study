@@ -1,0 +1,37 @@
+{
+  "_note": "These are the response fields our runner logged for this request on the original run. They are NOT the full HTTP response body, which was not stored. `raw_output` is choices[0].message.content and `tool_calls_raw` is choices[0].message.tool_calls, both verbatim; `notes` holds the error text for a failed request (truncated by the runner at 300-500 characters). `generation_id` is OpenRouter's id for the generation.",
+  "timestamp_utc": "2026-10-28T06:25:50Z",
+  "tier": "Tier 7",
+  "log_file": "results_log_fidelity_t7.jsonl",
+  "arm": "F2_NV",
+  "item_id": "T001",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider_requested": "novita/bf16",
+  "provider_served": "Novita",
+  "provider_mismatch": false,
+  "quantization_served": null,
+  "response_model": "meta-llama/llama-3.3-70b-instruct",
+  "generation_id": "gen-1793168748-yd692mtWPqTWgVZuTIAq",
+  "http_attempts": 4,
+  "finish_reason": "tool_calls",
+  "native_finish_reason": "tool_calls",
+  "prompt_tokens": 1001,
+  "completion_tokens": 52,
+  "raw_output": null,
+  "tool_calls_raw": [
+    {
+      "type": "function",
+      "index": 0,
+      "id": "chatcmpl-tool-b0ff182640064dc9911b9338ebe919fb",
+      "function": {
+        "name": "book_restaurant",
+        "arguments": "{\"date\": \"2027-11-23\", \"party_size\": \"8\", \"restaurant_name\": \"Green Table\", \"time\": \"16:30\"}"
+      }
+    }
+  ],
+  "pass": false,
+  "fail_reason": "args_schema_invalid",
+  "notes": "",
+  "cost_usd": 0.000155935,
+  "latency_s": 2.207385125104338
+}

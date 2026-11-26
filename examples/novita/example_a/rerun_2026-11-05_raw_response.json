@@ -1,0 +1,12 @@
+{
+  "_note": "Re-run 2026-11-05: the identical request_body.json sent once more to https://openrouter.ai/api/v1/chat/completions. `body_text` is the full HTTP response body exactly as received (a string, not re-serialized). Only the content-type and date response headers are kept. Request headers are not included; the Authorization header carried our API key and is removed.",
+  "rerun_date": "2026-11-05",
+  "requested_at_utc": "2026-11-06T00:26:51Z",
+  "http_status": 404,
+  "attempts": 1,
+  "response_headers": {
+    "content-type": "application/json",
+    "date": "Fri, 06 Nov 2026 00:26:51 GMT"
+  },
+  "body_text": "{\"error\":{\"message\":\"No endpoints found for the request with quantization: bf16. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection\",\"code\":404,\"metadata\":{\"routing_funnel\":[{\"step\":\"Initial Endpoints\",\"endpoint_count\":9}],\"failed_routing_step\":\"Filter by Quantization\"}}}"
+}

@@ -1,0 +1,12 @@
+{
+  "_note": "Re-run 2026-11-05: the identical request_body.json sent once more to https://openrouter.ai/api/v1/chat/completions. `body_text` is the full HTTP response body exactly as received (a string, not re-serialized). Only the content-type and date response headers are kept. Request headers are not included; the Authorization header carried our API key and is removed.",
+  "rerun_date": "2026-11-05",
+  "requested_at_utc": "2026-11-06T00:26:57Z",
+  "http_status": 200,
+  "attempts": 1,
+  "response_headers": {
+    "content-type": "application/json",
+    "date": "Fri, 06 Nov 2026 00:26:57 GMT"
+  },
+  "body_text": "{\"id\":\"gen-1793924816-ibQZs9RDLUIrMAzOpJR4\",\"error\":{\"message\":\"Upstream error from Groq: tool call validation failed: attempted to call tool 'brave_search' which was not in request.tools\",\"code\":502,\"metadata\":{\"error_type\":\"provider_unavailable\"}}}"
+}

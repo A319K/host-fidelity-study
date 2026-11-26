@@ -1,0 +1,183 @@
+{
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "temperature": 0,
+  "max_tokens": 1024,
+  "provider": {
+    "order": [
+      "groq"
+    ],
+    "allow_fallbacks": false
+  },
+  "usage": {
+    "include": true
+  },
+  "tool_choice": "auto",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Book a table for 8 at \"Green Table\" on 2027-11-23 at 16:30."
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "convert_currency",
+        "description": "Convert an amount of money from one currency to another.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "from_currency": {
+              "description": "ISO 4217 code",
+              "enum": [
+                "USD",
+                "EUR",
+                "GBP",
+                "JPY",
+                "CAD",
+                "AUD",
+                "CHF",
+                "INR"
+              ],
+              "type": "string"
+            },
+            "to_currency": {
+              "description": "ISO 4217 code",
+              "enum": [
+                "USD",
+                "EUR",
+                "GBP",
+                "JPY",
+                "CAD",
+                "AUD",
+                "CHF",
+                "INR"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "amount",
+            "from_currency",
+            "to_currency"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "book_restaurant",
+        "description": "Book a table at a restaurant.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "date": {
+              "description": "Date as YYYY-MM-DD",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            "party_size": {
+              "maximum": 20,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "restaurant_name": {
+              "type": "string"
+            },
+            "time": {
+              "description": "Time as 24-hour HH:MM",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "restaurant_name",
+            "date",
+            "time",
+            "party_size"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "translate_text",
+        "description": "Translate text into another language.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "target_language": {
+              "description": "ISO 639-1 code",
+              "enum": [
+                "es",
+                "fr",
+                "de",
+                "it",
+                "ja",
+                "ko",
+                "zh",
+                "pt"
+              ],
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "target_language"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "create_calendar_event",
+        "description": "Create an event in the user's calendar.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "date": {
+              "description": "Date as YYYY-MM-DD",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            "duration_minutes": {
+              "maximum": 480,
+              "minimum": 5,
+              "type": "integer"
+            },
+            "start_time": {
+              "description": "Time as 24-hour HH:MM",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "date",
+            "start_time",
+            "duration_minutes"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  ]
+}
