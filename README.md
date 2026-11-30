@@ -1,10 +1,12 @@
 # Host fidelity study: same open-weight model, different hosts
 
+By Aiden Kim and Leesung Dang · Probity (https://probityhq.dev)
+
 We sent identical requests for the same model to different inference hosts through OpenRouter, with each request pinned to one host and fallbacks off, and scored the replies with code (no LLM judges). Over 2026-10-16 to 2026-10-28 (with re-runs of selected examples on 2026-11-05), some hosts serving the same listed model differed from one another by 82.5 points on tool calling for Llama 3.1 8B and 32–42 points for Llama 3.3 70B, by 8–13 points on a handoff-policy task, and by 18 points on structured output. The differences reproduced on confirmation re-runs and, where re-testable, on a one-week re-check. For Claude Sonnet 5.5 served by Anthropic, Amazon Bedrock and Google Vertex, no host-level difference was found on any battery.
 
 Every result below is a **dated, setting-specific observation**. The design cannot separate precision, inference engine, chat template, tool-call parsing or routing behavior, so **no result identifies a cause, and none implies intent**. Host behavior can change at any time; a result says what we observed on the dates stated, with the settings stated.
 
-- **Status (2026-11-26):** published after disclosure. CoreWeave, Novita and DeepInfra received the results and method on 2026-11-05; OpenRouter received them through a support ticket opened 2026-11-05; no private contact was reached at Groq. The preregistration required at least 7 days between disclosure and publication; the earliest permitted date was 2026-11-13. Responses received up to 2026-11-20 are under [Host responses](#host-responses).
+- **Status (2026-11-30):** published 2026-11-30, after disclosure. CoreWeave, Novita and DeepInfra received the results and method on 2026-11-05; OpenRouter received them through a support ticket opened 2026-11-05; no private contact was reached at Groq. The preregistration required at least 7 days between disclosure and publication; the earliest permitted date was 2026-11-13. Responses received up to 2026-11-20 are under [Host responses](#host-responses).
 - **Main table:** [`results/fidelity_table_public.md`](results/fidelity_table_public.md).
 
 ## Contents
@@ -17,9 +19,10 @@ Every result below is a **dated, setting-specific observation**. The design cann
 | `results/fidelity_endpoints_snapshot_2026-10-18.json` | OpenRouter's public endpoint listings for the four models, queried 2026-10-18 |
 | `preregistration/` | every tier's plan and dated amendment, with commit dates; `history/` has the exact text at each commit |
 | `examples/` | the five disclosure bundles: request bodies, logged response fields, and 2026-11-05 re-run responses |
+| `code/` | the frozen T/S/I item set, its builder, the deterministic checkers with their unit tests, and a script that re-scores the examples |
 | `LICENSE` | CC BY 4.0, for all text and data |
 
-Not included: raw result logs, run scripts, the full item set, or any credential. The item set is identified by its sha256 (`4fc5defc766c6106bc26932bf8ae1a62f76527b727432abeb5eb8108205e2ad5`); every request body behind the examples is in `examples/`.
+Not included: raw result logs, the runner and analysis scripts, the H-battery items and scorer (they belong to the Tier 1–2 handoff code), or any credential. The T/S/I item set is `code/fidelity_items_v1.json`, sha256 `4fc5defc766c6106bc26932bf8ae1a62f76527b727432abeb5eb8108205e2ad5`; every request body behind the examples is in `examples/`.
 
 ## How the study was run
 
@@ -134,6 +137,27 @@ Any later responses or fixes are not reflected here; a host's current behavior m
 - **Small batteries on T, S and I** (100–120 items); CIs are reported throughout. On the original runs only selected response fields were logged, not full HTTP bodies; full bodies exist only for the 2026-11-05 re-runs in `examples/`.
 - **Threshold sensitivity.** Several outcomes sat at a preregistered threshold (Groq's 5.0% API-error rate in 6c and in Tier 7's Llama 3.3 70B cell); they are reported as they fell.
 
+## Reproduce
+
+Everything below runs locally; nothing in this section sends a request or needs a key. Python 3.10+.
+
+```sh
+cd code
+python -m venv .venv && .venv/bin/pip install -r requirements.txt   # jsonschema only
+.venv/bin/python test_fidelity_checkers.py     # checker unit tests + consistency sweep over the frozen items
+.venv/bin/python check_examples.py             # re-score every example in ../examples/ with check_T
+.venv/bin/python fidelity_build_items.py       # optional: regenerate the items from seed 20261018
+shasum -a 256 fidelity_items_v1.json           # should print 4fc5defc…5e2ad5
+```
+
+- `test_fidelity_checkers.py` should end with `ALL TESTS PASSED`.
+- `check_examples.py` reads each example's logged reply and its 2026-11-05 re-run body, scores both with the study's tool-calling checker, and reports any disagreement with the result logged on the original run (0 of 13 on 2026-11-30). Re-runs that returned no reply (the Novita HTTP 404s, the Groq upstream error) are listed as not scored.
+- `fidelity_build_items.py` overwrites `fidelity_items_v1.json`; on 2026-11-30 it regenerated a byte-identical file.
+
+`fidelity_checkers.py`, `test_fidelity_checkers.py`, `fidelity_build_items.py` and `fidelity_items_v1.json` are the files as committed on 2026-10-18 before any main-run data. `check_examples.py` was written for this publication on 2026-11-30. Their docstrings use working-repository names: `consumption_v6_fidelity_prereg.md` is `preregistration/tier6_fidelity_prereg.md` here, `consumption_v3_helpers` (the H items) and the runner are not included, and `.venv-api/` was the local virtualenv.
+
+**Re-running against hosts.** No request script is included. To re-send a request, POST an `examples/*/request_body.json` unchanged to `https://openrouter.ai/api/v1/chat/completions` with your own OpenRouter API key in the Authorization header, as OpenRouter's API documentation describes. Keep the key in an environment variable (for example `OPENROUTER_API_KEY`), never in a file you commit. Host behavior may have changed since the dates above, and a re-run's result describes only the date it was sent.
+
 ## License
 
-Text and data: [CC BY 4.0](LICENSE).
+Text, data and code: [CC BY 4.0](LICENSE).

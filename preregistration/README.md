@@ -39,4 +39,4 @@ These files are otherwise verbatim. The only changes are:
 - Local filesystem paths (in the Tier 1 and Tier 2 plans) are replaced with `[local model cache, path redacted]` or `[venv python, path redacted]`.
 - Personal names (in the Tier 6 plan) are replaced with "the authors".
 
-The plans name files (scripts, logs, item sets) from the working repository. Those files are not part of this publication; see the top-level `README.md` for what is included. Hypotheses and interpretation tables in these plans are what was planned before the data, not findings.
+The plans name files (scripts, logs, item sets) from the working repository. Most of those files are not part of this publication; the T/S/I item set, its builder and the checkers with their tests are in `code/`. See the top-level `README.md` for what is included. Hypotheses and interpretation tables in these plans are what was planned before the data, not findings.

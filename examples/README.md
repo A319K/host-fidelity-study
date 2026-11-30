@@ -22,4 +22,4 @@ Re-run outcome on 2026-11-05: 9 of 9 reproducible examples reproduced (CoreWeave
 
 The bundle READMEs are as sent on 2026-11-05, except that the name of the private working project was removed from their first line, which now reads "Prepared 2026-11-05 for the model x host fidelity study." Their statement that "these results have not been published" was true when they were sent. The JSON files are unchanged.
 
-The bundles refer to `fidelity_items_v1.json` (sha256 `4fc5defc766c6106bc26932bf8ae1a62f76527b727432abeb5eb8108205e2ad5`); the full item set is not part of this publication, but every request body for the examples is.
+The bundles refer to `fidelity_items_v1.json` (sha256 `4fc5defc766c6106bc26932bf8ae1a62f76527b727432abeb5eb8108205e2ad5`), which is in `code/`. `code/check_examples.py` re-scores every example here with the study's checker.

@@ -139,8 +139,8 @@ Settings are as below, except that this section's runs used concurrency 2 (Groq 
 | | Decart | fp4 | 0.09 / 0.18 |
 | Claude Sonnet 5.5 | Anthropic, Amazon Bedrock, Google Vertex | unlisted | 2.00 / 10.00 |
 
-- **Items:** `fidelity_items_v1.json` (not included in this publication), sha256 `4fc5defc766c6106bc26932bf8ae1a62f76527b727432abeb5eb8108205e2ad5`. H items come from the Tier 2–5 handoff set.
-- **Code:** the item builder, checkers with unit tests, runner and analysis were kept in the study's private working repository and are not part of this publication. The analysis was committed there before any main-run data. Preregistration with amendments A1 and A2: `preregistration/tier6_fidelity_prereg.md`.
+- **Items:** `code/fidelity_items_v1.json`, sha256 `4fc5defc766c6106bc26932bf8ae1a62f76527b727432abeb5eb8108205e2ad5`. H items come from the Tier 2–5 handoff set.
+- **Code:** the item builder and the checkers with their unit tests are in `code/`. The runner and analysis were kept in the study's private working repository and are not part of this publication; the analysis was committed there before any main-run data. Preregistration with amendments A1 and A2: `preregistration/tier6_fidelity_prereg.md`.
 - **Endpoint listing snapshot:** `results/fidelity_endpoints_snapshot_2026-10-18.json` (OpenRouter's public endpoint listings, queried 2026-10-18).
 - **Re-check (2026-10-28):**
   - Preregistration `preregistration/tier7_stability_prereg.md`, committed before any request.

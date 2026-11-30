@@ -1,8 +1,9 @@
-Copyright (c) 2026 the host-fidelity-study authors.
+Copyright (c) 2026 Aiden Kim and Leesung Dang.
 
-All text and data in this repository (Markdown and JSON files, including the
-README, results tables, preregistrations and example files) are licensed under
-the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+All text, data and code in this repository (Markdown, JSON and Python files,
+including the README, results tables, preregistrations, example files, the item
+set, the checkers and their tests) are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
 The full legal code follows. Source: https://creativecommons.org/licenses/by/4.0/legalcode.txt
 
 Request and response bodies in examples/ include text returned by third-party
