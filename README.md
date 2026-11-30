@@ -20,7 +20,7 @@ Every result below is a **dated, setting-specific observation**. The design cann
 | `preregistration/` | every tier's plan and dated amendment, with commit dates; `history/` has the exact text at each commit |
 | `examples/` | the five disclosure bundles: request bodies, logged response fields, and 2026-11-05 re-run responses |
 | `code/` | the frozen T/S/I item set, its builder, the deterministic checkers with their unit tests, and a script that re-scores the examples |
-| `LICENSE` | CC BY 4.0, for all text and data |
+| `LICENSE` | CC BY 4.0, for all text and data; `code/LICENSE` is MIT, for the code |
 
 Not included: raw result logs, the runner and analysis scripts, the H-battery items and scorer (they belong to the Tier 1–2 handoff code), or any credential. The T/S/I item set is `code/fidelity_items_v1.json`, sha256 `4fc5defc766c6106bc26932bf8ae1a62f76527b727432abeb5eb8108205e2ad5`; every request body behind the examples is in `examples/`.
 
@@ -160,4 +160,7 @@ shasum -a 256 fidelity_items_v1.json           # should print 4fc5defc…5e2ad5
 
 ## License
 
-Text, data and code: [CC BY 4.0](LICENSE).
+- **Text and data** (all Markdown and JSON files, including `code/fidelity_items_v1.json`): [CC BY 4.0](LICENSE).
+- **Code** (the Python files and `requirements.txt` in `code/`): [MIT](code/LICENSE).
+
+Copyright (c) 2026 Aiden Kim and Leesung Dang.
